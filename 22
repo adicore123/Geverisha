@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תרשים זרימה - סדנת תקשורת זוגית</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #fdfae5; /* רקע צהבהב מחברת */
+            background-image: repeating-linear-gradient(transparent, transparent 31px, #c4e0f0 31px, #c4e0f0 32px);
+            background-attachment: fixed;
+            color: #0f172a;
+        }
+        
+        /* פס שוליים אדום של מחברת */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 4%;
+            width: 2px;
+            background-color: #f87171;
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .node-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            font-weight: 500;
+            font-size: 1.05rem;
+            border: 1px solid #f8fafc;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .node-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .cloud-box {
+            background: white;
+            border-radius: 40px;
+            border: 2px dashed #64748b;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        /* Direct Vertical Arrows styling */
+        .arrow-vertical {
+            width: 2px;
+            height: 35px;
+            background-color: currentColor;
+            position: relative;
+            margin: 10px 0;
+        }
+        .arrow-vertical::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: currentColor transparent transparent transparent;
+        }
+        
+        /* Mobile text optimizations */
+        @media (max-width: 768px) {
+            .mobile-text { font-size: 1rem; line-height: 1.4; padding: 0.6rem; font-weight: 500; }
+            body::before { right: 2%; }
+        }
+    </style>
+</head>
+<body class="text-gray-900 antialiased py-8 px-2 sm:px-6 relative min-h-screen">
+
+    <!-- בס"ד וקרדיט עליון -->
+    <div class="max-w-6xl mx-auto flex justify-between items-start mb-6 text-gray-800 font-bold px-2 relative z-10">
+        <div class="text-base sm:text-lg text-red-800 bg-white/80 px-3 py-1 rounded-md shadow-sm backdrop-blur-sm">יבנה - אב תשפ"ה - סדנת תקשורת זוגית.</div>
+        <div class="bg-white/80 px-3 py-1 rounded-md shadow-sm backdrop-blur-sm">בס"ד</div>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-2 gap-12 relative z-10">
+
+        <!-- ========================================== -->
+        <!-- צד ימין: גבר -->
+        <!-- ========================================== -->
+        <div class="flex flex-col border-l-0 xl:border-l-2 border-gray-300 xl:pl-6">
+            
+            <!-- כותרת צד -->
+            <div class="text-center mb-6">
+                <div class="inline-block p-3 rounded-full bg-blue-50 border-2 border-blue-600 text-blue-600 mb-2 shadow-sm">
+                    <!-- אייקון גבר -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M10 14v8"/><path d="M14 10l6-6"/><path d="M15 4h5v5"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">גבר</h2>
+            </div>
+
+            <!-- החוויה והצורך -->
+            <div class="node-box p-5 border-t-4 border-blue-500 mb-4 text-center">
+                <p class="mb-2"><span class="font-bold">החוויה:</span> משימתית, סוליסטית.</p>
+                <p class="text-lg font-bold text-blue-800">הצורך המרכזי: # להרגיש מוערך.</p>
+            </div>
+
+            <!-- חיצים מובילים להתנהגויות -->
+            <div class="flex justify-center mb-2">
+                <div class="arrow-vertical text-gray-800"></div>
+            </div>
+
+            <!-- grid התנהגויות -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
+                <!-- טור 1: ימין (אדום) -->
+                <div class="flex flex-col items-center">
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-gray-200 h-full w-full flex items-center justify-center">
+                        <div>היות והחוויה פרטית הוא מעבד נתונים בינו לבין עצמו בשתיקה.</div>
+                    </div>
+                    <div class="arrow-vertical text-red-500"></div>
+                </div>
+                <!-- טור 2: אמצע (כחול) -->
+                <div class="flex flex-col items-center">
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-gray-200 h-full w-full flex items-center justify-center">
+                        <div>מדבר בסגנון "תכל'ס", פרקטי, קצר ו"ישר ולעניין".</div>
+                    </div>
+                    <div class="arrow-vertical text-blue-500"></div>
+                </div>
+                <!-- טור 3: שמאל (סגול) -->
+                <div class="flex flex-col items-center">
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-gray-200 h-full w-full flex items-center justify-center">
+                        <div>
+                            נותן פתרונות במקום הקשבה והכלה<br>
+                            <span class="text-xs text-gray-500">(לתת פתרון זה להציל / להיות גיבור).</span>
+                        </div>
+                    </div>
+                    <div class="arrow-vertical text-purple-500"></div>
+                </div>
+            </div>
+
+            <!-- הענן (הפרשנות של האישה) -->
+        <div class="col-span-1 w-full">
+            <div class="cloud-box p-4 sm:p-6 mb-4 text-center bg-blue-50/95 mx-2 sm:mx-0">
+                <p class="font-bold text-gray-900 text-base sm:text-xl">
+                    ובגלל תחושת השותפות <span class="underline decoration-2 underline-offset-4">שלה</span> היא עלולה להרגיש ולחשוב ש...
+                </p>
+            </div>
+        </div>
+
+        <!-- grid התוצאה / פרשנות -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4">
+                <!-- טור 1: אדום -->
+                <div class="flex flex-col items-center">
+                    <div class="arrow-vertical text-red-500"></div>
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-rose-200 bg-rose-50 h-full w-full">
+                        הוא עושה מה שבא לו בלי להתחשב. אני מרגישה שקופה, אני פשוט אוויר. לא מבינה אותו.
+                    </div>
+                </div>
+                <!-- טור 2: כחול -->
+                <div class="flex flex-col items-center">
+                    <div class="arrow-vertical text-blue-500"></div>
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-rose-200 bg-rose-50 h-full w-full">
+                        הוא שותק. הוא לא איתי. הוא מנותק. הוא "חי בסרט" שנותן מענה. קר. עצוב.
+                    </div>
+                </div>
+                <!-- טור 3: סגול -->
+                <div class="flex flex-col items-center">
+                    <div class="arrow-vertical text-purple-500"></div>
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-rose-200 bg-rose-50 h-full w-full">
+                        הפתרונות זה רק בכדי להשתיק אותי. אבל הוא לא באמת רואה אותי. אני לא מעניינת אותו ואין לו אהבה ואכפתיות אליי ובכלל.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ========================================== -->
+        <!-- צד שמאל: אשה -->
+        <!-- ========================================== -->
+        <div class="flex flex-col xl:pr-6 mt-16 xl:mt-0">
+            
+            <!-- כותרת צד -->
+            <div class="text-center mb-6">
+                <div class="inline-block p-3 rounded-full bg-red-50 border-2 border-red-600 text-red-600 mb-2 shadow-sm">
+                    <!-- אייקון אשה -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M12 10v12"/><path d="M8 14h8"/><path d="M12 22v-4"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">אשה</h2>
+            </div>
+
+            <!-- החוויה והצורך -->
+            <div class="node-box p-5 border-t-4 border-rose-500 mb-4 text-center">
+                <p class="mb-2"><span class="font-bold">החוויה:</span> שיתופית. מחפשת חבר. חולקת זוגיות.</p>
+                <p class="text-lg font-bold text-rose-800">הצורך המרכזי: # להרגיש מס' 1.<br>
+                <span class="text-sm sm:text-base font-normal text-gray-700">שאני הדבר שהכי נמצא במקום הראשון אצלו לפני המשפחה שלו, העבודה והחברים.</span></p>
+            </div>
+
+            <!-- חיצים מובילים להתנהגויות -->
+            <div class="flex justify-center mb-2">
+                <div class="arrow-vertical text-gray-800"></div>
+            </div>
+
+            <!-- grid התנהגויות -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
+                <!-- טור 1: ימין (ורוד) -->
+                <div class="flex flex-col items-center">
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-gray-200 h-full w-full flex items-center justify-center">
+                        <div>היות והדיבור הוא חיבור היא סתם תשתף על כל רעיון / שטות שעולה לה. תרחיב לפרטי פרטים וכו'.</div>
+                    </div>
+                    <div class="arrow-vertical text-fuchsia-500"></div>
+                </div>
+                <!-- טור 2: אמצע (כתום) -->
+                <div class="flex flex-col items-center">
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-gray-200 h-full w-full flex items-center justify-center">
+                        <div>הכל מחובר אצלה יחד מתוך רגש "סחור סחור" מדברת / מעבירה רגשות. "אנחנו שותפים", אני לא איזו "מנהלת משק" או "את הבית".</div>
+                    </div>
+                    <div class="arrow-vertical text-orange-500"></div>
+                </div>
+                <!-- טור 3: שמאל (ירוק) -->
+                <div class="flex flex-col items-center">
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-gray-200 h-full w-full flex items-center justify-center">
+                        <div>היות ואין חלוקת תפקידים ויש תחושה ש"הכל עלי" נוצר עומס (מנהלת לו"ז אחראית על הכל...) יש פריקה ויצירת עומס ואז תחושת השותפות נעלמת.</div>
+                    </div>
+                    <div class="arrow-vertical text-teal-500"></div>
+                </div>
+            </div>
+
+            <!-- הענן (הפרשנות של הגבר) -->
+        <div class="col-span-1 w-full">
+            <div class="cloud-box p-4 sm:p-6 mb-4 text-center bg-rose-50/95 mx-2 sm:mx-0">
+                <p class="font-bold text-gray-900 text-base sm:text-xl">
+                    ובגלל הצורך <span class="underline decoration-2 underline-offset-4">שלו</span> בהערכה ממנה הוא עלול להרגיש ולחשוב ש...
+                </p>
+            </div>
+        </div>
+
+        <!-- grid התוצאה / פרשנות -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4">
+                <!-- טור 1: ימין (ורוד) -->
+                <div class="flex flex-col items-center">
+                    <div class="arrow-vertical text-fuchsia-500"></div>
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-blue-200 bg-blue-50 h-full w-full">
+                        היא רק מקטרת, בוכה, מתלוננת, פשוט חופרת ומחפשת ביקורת.
+                    </div>
+                </div>
+                <!-- טור 2: אמצע (כתום) -->
+                <div class="flex flex-col items-center">
+                    <div class="arrow-vertical text-orange-500"></div>
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-blue-200 bg-blue-50 h-full w-full">
+                        היא בכלל לא מעריכה אותי. אין לה שום לב לדברים הטובים (כל מעידה קטנה שלי היא עושה מזה טרגדיה מתסכל).
+                    </div>
+                </div>
+                <!-- טור 3: שמאל (ירוק) -->
+                <div class="flex flex-col items-center">
+                    <div class="arrow-vertical text-teal-500"></div>
+                    <div class="node-box p-2 sm:p-3 text-sm mobile-text text-center border border-blue-200 bg-blue-50 h-full w-full">
+                        אין דרך לרצות אותה. תחושה של אכזבה וכישלון עמוק. עדיף לא לעשות כלום ככה לפחות לא אחטוף.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- קרדיט בתחתית הדף -->
+    <div class="mt-20 flex justify-center pb-10">
+        <div class="text-center text-gray-700 font-medium text-sm bg-white/90 px-6 py-2 rounded-full shadow-sm backdrop-blur-sm relative z-10">
+            © בס"ד | קרדיט לתרשים: (הרב) דוד לוי <span class="font-mono" dir="ltr">054-2239350</span>
+        </div>
+    </div>
+
+</body>
+</html>
